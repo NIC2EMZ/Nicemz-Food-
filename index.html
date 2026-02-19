@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicemz Food – Cuisine Togolaise Authentique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C8232C;
+      --gold: #E8A020;
+      --dark: #1A1009;
+      --cream: #FFF8EE;
+      --brown: #3D1F0A;
+      --green: #2A6B3C;
+      --text: #1A1009;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* LANG SWITCH */
+    .lang-bar {
+      background: var(--dark);
+      padding: 8px 40px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      align-items: center;
+    }
+    .lang-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.7);
+      padding: 4px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* HEADER / NAV */
+    header {
+      background: var(--dark);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px rgba(200,35,44,0.5);
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+    .logo-text span:last-child {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    nav a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 12px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      transition: background 0.3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: #a01a22 !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      background: var(--dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 60% at 70% 50%, rgba(200,35,44,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 30% 30%, rgba(232,160,32,0.1) 0%, transparent 60%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(
+        45deg,
+        var(--gold) 0,
+        var(--gold) 1px,
+        transparent 0,
+        transparent 50%
+      );
+      background-size: 20px 20px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 80px;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,160,32,0.15);
+      border: 1px solid rgba(232,160,32,0.4);
+      border-radius: 30px;
+      padding: 8px 20px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .hero-badge span {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 520px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 8px 30px rgba(200,35,44,0.4);
+    }
+    .btn-primary:hover {
+      background: #a01a22;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(200,35,44,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-image {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+      filter: saturate(1.3) contrast(1.1);
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--dark) 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 80px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollLine 2s infinite;
+    }
+    @keyframes scrollLine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    /* STRIP */
+    .strip {
+      background: var(--red);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .strip-inner {
+      display: flex;
+      gap: 60px;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .strip-item span { opacity: 0.5; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTION STYLES */
+    section { padding: 100px 80px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .section-title em { font-style: normal; color: var(--red); }
+    .section-sub {
+      color: #6B5040;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 540px;
+    }
+
+    /* MENU */
+    .menu-section {
+      background: var(--white);
+    }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: 2px solid #E0D5C8;
+      color: #8B7360;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .menu-card-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+    .menu-card-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .menu-card-body {
+      padding: 22px 24px 24px;
+    }
+    .menu-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .menu-card-desc {
+      font-size: 13px;
+      color: #8B7360;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .menu-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .add-btn {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .add-btn:hover { background: var(--red); }
+
+    /* STORY */
+    .story-section {
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .story-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .story-img {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+    .story-img:first-child { margin-top: 40px; }
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.2);
+    }
+    .story-text .section-label { color: var(--gold); }
+    .story-text .section-title { color: var(--white); }
+    .story-text .section-sub { color: rgba(255,255,255,0.6); margin-bottom: 40px; }
+
+    .story-stats {
+      display: flex;
+      gap: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 40px;
+      margin-top: 40px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* LOCATIONS */
+    .locations-section { background: var(--cream); }
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+    .location-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 36px 32px;
+      border-bottom: 4px solid transparent;
+      transition: all 0.3s;
+    }
+    .location-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    }
+    .location-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(200,35,44,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .location-city {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .location-addr {
+      font-size: 14px;
+      color: #8B7360;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .location-hours {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--red);
+      text-align: center;
+      padding: 100px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 60%;
+      height: 200%;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      right: -20%;
+      width: 60%;
+      height: 200%;
+      background: rgba(0,0,0,0.1);
+      border-radius: 50%;
+    }
+    .cta-section .section-title { color: var(--white); }
+    .cta-section .section-sub { color: rgba(255,255,255,0.8); margin: 0 auto 40px; }
+    .cta-section .section-label { color: rgba(255,255,255,0.7); }
+    .btn-cta-white {
+      background: var(--white);
+      color: var(--red);
+      padding: 18px 48px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+    .btn-cta-white:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      padding: 60px 80px 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 30px;
+    }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .social-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      section { padding: 70px 24px; }
+      .hero-content { padding: 60px 24px; }
+      .hero h1 { font-size: 40px; }
+      .hero-image { width: 100%; opacity: 0.3; }
+      .story-section { grid-template-columns: 1fr; }
+      .story-images { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .locations-grid { grid-template-columns: 1fr; }
+      .menu-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+      nav { display: none; }
+      header { padding: 0 24px; }
+      .lang-bar { padding: 8px 24px; }
+    }
+
+    /* HIDDEN CLASS FOR LANG */
+    [data-fr], [data-de] { display: none; }
+    html[data-lang="fr"] [data-fr] { display: initial; }
+    html[data-lang="de"] [data-de] { display: initial; }
+    html[data-lang="fr"] [data-fr].flex { display: flex; }
+    html[data-lang="de"] [data-de].flex { display: flex; }
+    /* For block elements used in divs */
+    html[data-lang="fr"] [data-fr].block { display: block; }
+    html[data-lang="de"] [data-de].block { display: block; }
+
+    /* MENU TABS */
+    .menu-items { display: none; }
+    .menu-items.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+
+    /* MOBILE MENU TOGGLE */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    @media (max-width: 900px) {
+      .mobile-menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('fr')">🇫🇷 Français</button>
+  <button class="lang-btn" onclick="setLang('de')">🇩🇪 Deutsch</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">🍛</div>
+    <div class="logo-text">
+      <span>Nicemz Food</span>
+      <span data-fr>Cuisine Togolaise</span>
+      <span data-de>Togolesische Küche</span>
+    </div>
+  </a>
+  <nav>
+    <a data-fr href="#menu">Notre Menu</a>
+    <a data-de href="#menu">Unser Menü</a>
+    <a data-fr href="#story">Notre Histoire</a>
+    <a data-de href="#story">Unsere Geschichte</a>
+    <a data-fr href="#restaurants">Restaurants</a>
+    <a data-de href="#restaurants">Standorte</a>
+    <a data-fr class="nav-cta" href="#order">Commander</a>
+    <a data-de class="nav-cta" href="#order">Bestellen</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      <span data-fr>Authentique · Lomé, Togo</span>
+      <span data-de>Authentisch · Lomé, Togo</span>
+    </div>
+    <h1 data-fr>Le Goût du<br><em>Togo</em> dans<br>votre Assiette</h1>
+    <h1 data-de>Der Geschmack<br>von <em>Togo</em> auf<br>Ihrem Teller</h1>
+    <p data-fr>Riz gras, sauce gombo, poisson grillé, akpan... Découvrez les saveurs authentiques de la cuisine togolaise, préparées avec amour et tradition.</p>
+    <p data-de>Riz gras, Okra-Sauce, gegrillter Fisch, Akpan... Entdecken Sie die authentischen Aromen der togolesischen Küche, mit Liebe und Tradition zubereitet.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" data-fr href="#menu">Voir le Menu</a>
+      <a class="btn-primary" data-de href="#menu">Menü ansehen</a>
+      <a class="btn-secondary" data-fr href="#story">Notre Histoire</a>
+      <a class="btn-secondary" data-de href="#story">Unsere Geschichte</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=1000&q=80" alt="Plats Togolais">
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-fr>Découvrir</span>
+    <span data-de>Entdecken</span>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">🍛 <span data-fr>Riz Gras</span><span data-de>Fettiger Reis</span></div>
+    <div class="strip-item">🐟 <span data-fr>Poisson Braisé</span><span data-de>Gegrillter Fisch</span></div>
+    <div class="strip-item">🌿 <span data-fr>Sauce Gombo</span><span data-de>Okra-Sauce</span></div>
+    <div class="strip-item">🍳 <span data-fr>Akpan</span><span data-de>Akpan</span></div>
+    <div class="strip-item">🌽 <span data-fr>Ablo</span><span data-de>Ablo</span></div>
+    <div class="strip-item">🥘 <span data-fr>Fufu</span><span data-de>Fufu</span></div>
+    <!-- duplicated for infinite scroll -->
+    <div class="strip-item">🍛 <span data-fr>Riz Gras</span><span data-de>Fettiger Reis</span></div>
+    <div class="strip-item">🐟 <span data-fr>Poisson Braisé</span><span data-de>Gegrillter Fisch</span></div>
+    <div class="strip-item">🌿 <span data-fr>Sauce Gombo</span><span data-de>Okra-Sauce</span></div>
+    <div class="strip-item">🍳 <span data-fr>Akpan</span><span data-de>Akpan</span></div>
+    <div class="strip-item">🌽 <span data-fr>Ablo</span><span data-de>Ablo</span></div>
+    <div class="strip-item">🥘 <span data-fr>Fufu</span><span data-de>Fufu</span></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-label" data-fr>Notre Menu</div>
+      <div class="section-label" data-de>Unser Menü</div>
+      <h2 class="section-title" data-fr>Des Plats qui <em>Font Voyager</em></h2>
+      <h2 class="section-title" data-de>Gerichte, die Sie <em>Reisen Lassen</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all')" data-fr>Tout</button>
+      <button class="tab-btn active" onclick="filterMenu('all')" data-de>Alle</button>
+      <button class="tab-btn" onclick="filterMenu('riz')" data-fr>Riz & Céréales</button>
+      <button class="tab-btn" onclick="filterMenu('riz')" data-de>Reis & Getreide</button>
+      <button class="tab-btn" onclick="filterMenu('poisson')" data-fr>Poissons</button>
+      <button class="tab-btn" onclick="filterMenu('poisson')" data-de>Fisch</button>
+      <button class="tab-btn" onclick="filterMenu('sauce')" data-fr>Sauces</button>
+      <button class="tab-btn" onclick="filterMenu('sauce')" data-de>Saucen</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+    <!-- Riz Gras -->
+    <div class="menu-card" data-cat="riz">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1633110187640-3e0e5b64c4ce?w=600&q=80" alt="Riz Gras">
+        <span class="menu-card-badge" data-fr>⭐ Signature</span>
+        <span class="menu-card-badge" data-de>⭐ Signature</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Riz Gras Complet</div>
+        <div class="menu-card-title" data-de>Kompletter Riz Gras</div>
+        <div class="menu-card-desc" data-fr>Riz gras aux haricots, sauce gombo, spaghetti, gari, viande, poisson frit et œuf</div>
+        <div class="menu-card-desc" data-de>Fettiger Reis mit Bohnen, Okra-Sauce, Spaghetti, Gari, Fleisch, gebratenem Fisch und Ei</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">4.500 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fufu + Sauce -->
+    <div class="menu-card" data-cat="sauce">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Fufu">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Fufu & Sauce Gombo</div>
+        <div class="menu-card-title" data-de>Fufu & Okra-Sauce</div>
+        <div class="menu-card-desc" data-fr>Fufu de manioc traditionnel servi avec sauce gombo piquante et poisson fumé</div>
+        <div class="menu-card-desc" data-de>Traditionelles Maniok-Fufu serviert mit würziger Okra-Sauce und geräuchertem Fisch</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">3.500 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poisson Braisé -->
+    <div class="menu-card" data-cat="poisson">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=600&q=80" alt="Poisson">
+        <span class="menu-card-badge" data-fr>🔥 Populaire</span>
+        <span class="menu-card-badge" data-de>🔥 Beliebt</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Poisson Braisé</div>
+        <div class="menu-card-title" data-de>Gegrillter Fisch</div>
+        <div class="menu-card-desc" data-fr>Poisson entier grillé sur braises, servi avec tomates, oignons et sauce piment</div>
+        <div class="menu-card-desc" data-de>Ganzer gegrillter Fisch auf Kohle, serviert mit Tomaten, Zwiebeln und Chilisauce</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">5.000 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Akpan -->
+    <div class="menu-card" data-cat="riz">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Akpan">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Akpan au Yaourt</div>
+        <div class="menu-card-title" data-de>Akpan mit Joghurt</div>
+        <div class="menu-card-desc" data-fr>Pâte fermentée de maïs servie froide avec yaourt maison sucré</div>
+        <div class="menu-card-desc" data-de>Fermentierte Maispaste kalt serviert mit süßem hausgemachtem Joghurt</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">1.500 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ablo -->
+    <div class="menu-card" data-cat="riz">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Ablo">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Ablo & Sauce Piment</div>
+        <div class="menu-card-title" data-de>Ablo & Chilisauce</div>
+        <div class="menu-card-desc" data-fr>Pain de riz cuit à la vapeur, servi chaud avec sauce piment tomate et viande</div>
+        <div class="menu-card-desc" data-de>Gedämpftes Reisbrot, warm serviert mit Tomatenchilisauce und Fleisch</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">2.000 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sauce Arachide -->
+    <div class="menu-card" data-cat="sauce">
+      <div class="menu-card-img">
+        <img src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80" alt="Sauce Arachide">
+        <span class="menu-card-badge" data-fr>✨ Nouveau</span>
+        <span class="menu-card-badge" data-de>✨ Neu</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-title" data-fr>Sauce Arachide & Riz</div>
+        <div class="menu-card-title" data-de>Erdnusssauce & Reis</div>
+        <div class="menu-card-desc" data-fr>Sauce arachide onctueuse avec poulet, accompagnée de riz blanc parfumé</div>
+        <div class="menu-card-desc" data-de>Cremige Erdnusssauce mit Hähnchen, begleitet von duftendem weißen Reis</div>
+        <div class="menu-card-footer">
+          <span class="menu-price">4.000 F</span>
+          <button class="add-btn" data-fr>+ Commander</button>
+          <button class="add-btn" data-de>+ Bestellen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section" id="story">
+  <div class="story-images">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600&q=80" alt="Cuisine">
+    </div>
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1606788075761-19ffd08e1735?w=600&q=80" alt="Chef">
+    </div>
+  </div>
+  <div class="story-text">
+    <div class="section-label" data-fr>Notre Histoire</div>
+    <div class="section-label" data-de>Unsere Geschichte</div>
+    <h2 class="section-title" data-fr>De Lomé à<br>votre Table</h2>
+    <h2 class="section-title" data-de>Von Lomé auf<br>Ihren Tisch</h2>
+    <p class="section-sub" data-fr>Nicemz Food est née d'une passion pour la cuisine togolaise authentique. Nos chefs perpétuent des recettes transmises de génération en génération, en utilisant des épices importées directement du Togo pour garantir une saveur 100% authentique.</p>
+    <p class="section-sub" data-de>Nicemz Food entstand aus einer Leidenschaft für die authentische togolesische Küche. Unsere Köche pflegen Rezepte, die von Generation zu Generation weitergegeben werden, unter Verwendung direkt aus Togo importierter Gewürze für 100% authentischen Geschmack.</p>
+    <a class="btn-primary" style="display:inline-block;margin-top:40px;" data-fr href="#">En savoir plus</a>
+    <a class="btn-primary" style="display:inline-block;margin-top:40px;" data-de href="#">Mehr erfahren</a>
+    <div class="story-stats">
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-label" data-fr>Ans d'expérience</div>
+        <div class="stat-label" data-de>Jahre Erfahrung</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label" data-fr>Plats au menu</div>
+        <div class="stat-label" data-de>Gerichte</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label" data-fr>Restaurants</div>
+        <div class="stat-label" data-de>Standorte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="locations-section" id="restaurants">
+  <div class="section-label" data-fr>Nos Restaurants</div>
+  <div class="section-label" data-de>Unsere Standorte</div>
+  <h2 class="section-title" data-fr>Trouvez-nous <em>Près de Vous</em></h2>
+  <h2 class="section-title" data-de>Finden Sie uns <em>in Ihrer Nähe</em></h2>
+
+  <div class="locations-grid">
+    <div class="location-card">
+      <div class="location-icon">📍</div>
+      <div class="location-city">Lomé Centre</div>
+      <div class="location-addr">Boulevard du 13 Janvier<br>Lomé, Togo</div>
+      <div class="location-hours" data-fr>🟢 Ouvert 7h – 22h</div>
+      <div class="location-hours" data-de>🟢 Geöffnet 7–22 Uhr</div>
+    </div>
+    <div class="location-card">
+      <div class="location-icon">📍</div>
+      <div class="location-city">Tokoin</div>
+      <div class="location-addr">Quartier Tokoin Habitat<br>Lomé, Togo</div>
+      <div class="location-hours" data-fr>🟢 Ouvert 7h – 21h</div>
+      <div class="location-hours" data-de>🟢 Geöffnet 7–21 Uhr</div>
+    </div>
+    <div class="location-card">
+      <div class="location-icon">🌍</div>
+      <div class="location-city">Bè</div>
+      <div class="location-addr">Marché de Bè<br>Lomé, Togo</div>
+      <div class="location-hours" data-fr>🟡 Ouverture prochaine</div>
+      <div class="location-hours" data-de>🟡 Bald erhältlich</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="order">
+  <div class="section-label" data-fr>Commander Maintenant</div>
+  <div class="section-label" data-de>Jetzt Bestellen</div>
+  <h2 class="section-title" data-fr>Prêt à vous <em>régaler ?</em></h2>
+  <h2 class="section-title" data-de>Bereit zum <em>Genießen?</em></h2>
+  <p class="section-sub" data-fr>Commandez en ligne et recevez vos plats chauds directement chez vous.</p>
+  <p class="section-sub" data-de>Bestellen Sie online und erhalten Sie Ihre heißen Gerichte direkt zu sich nach Hause.</p>
+  <a class="btn-cta-white" data-fr href="#">Commander maintenant</a>
+  <a class="btn-cta-white" data-de href="#">Jetzt bestellen</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#">
+        <div class="logo-icon">🍛</div>
+        <div class="logo-text">
+          <span>Nicemz Food</span>
+          <span data-fr>Cuisine Togolaise</span>
+          <span data-de>Togolesische Küche</span>
+        </div>
+      </a>
+      <p data-fr>La saveur authentique du Togo, disponible tous les jours pour vous régaler.</p>
+      <p data-de>Der authentische Geschmack Togos, täglich für Sie verfügbar.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr>Menu</h4>
+      <h4 data-de>Menü</h4>
+      <ul>
+        <li><a href="#" data-fr>Riz & Céréales</a><a href="#" data-de>Reis & Getreide</a></li>
+        <li><a href="#" data-fr>Poissons</a><a href="#" data-de>Fisch</a></li>
+        <li><a href="#" data-fr>Sauces</a><a href="#" data-de>Saucen</a></li>
+        <li><a href="#" data-fr>Boissons</a><a href="#" data-de>Getränke</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr>Informations</h4>
+      <h4 data-de>Informationen</h4>
+      <ul>
+        <li><a href="#" data-fr>À propos</a><a href="#" data-de>Über uns</a></li>
+        <li><a href="#" data-fr>Restaurants</a><a href="#" data-de>Standorte</a></li>
+        <li><a href="#" data-fr>Carrières</a><a href="#" data-de>Karriere</a></li>
+        <li><a href="#" data-fr>Contact</a><a href="#" data-de>Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-fr>Commander</h4>
+      <h4 data-de>Bestellen</h4>
+      <ul>
+        <li><a href="#" data-fr>En ligne</a><a href="#" data-de>Online</a></li>
+        <li><a href="#" data-fr>À emporter</a><a href="#" data-de>Zum Mitnehmen</a></li>
+        <li><a href="#" data-fr>Livraison</a><a href="#" data-de>Lieferung</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-fr>© 2025 Nicemz Food. Tous droits réservés.</span>
+    <span data-de>© 2025 Nicemz Food. Alle Rechte vorbehalten.</span>
+    <div class="social-links">
+      <a href="#">f</a>
+      <a href="#">in</a>
+      <a href="#">𝕏</a>
+      <a href="#">ig</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Language switch
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick*="${lang}"]`).classList.add('active');
+  }
+
+  // Show all data-fr/de elements based on current lang on page load
+  function initLang() {
+    const lang = document.documentElement.getAttribute('data-lang') || 'fr';
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.style.display = lang === 'fr' ? '' : 'none';
+    });
+    document.querySelectorAll('[data-de]').forEach(el => {
+      el.style.display = lang === 'de' ? '' : 'none';
+    });
+  }
+
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.style.display = lang === 'fr' ? '' : 'none';
+    });
+    document.querySelectorAll('[data-de]').forEach(el => {
+      el.style.display = lang === 'de' ? '' : 'none';
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Menu filter
+  function filterMenu(cat) {
+    const cards = document.querySelectorAll('.menu-card');
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    // highlight active tab - find by position
+    event.target.classList.add('active');
+  }
+
+  // Intersection Observer for card animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = `${i * 0.1}s`;
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.menu-card, .location-card').forEach(el => observer.observe(el));
+
+  // Init
+  initLang();
+</script>
+</body>
+</html>
